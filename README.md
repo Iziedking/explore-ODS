@@ -116,12 +116,25 @@ Now, test with a simple query: "What is the fastest land animal?"
       model_name="openrouter/google/gemini-2.0-flash-001",
       reranker="jina"
   )
+  
   if not search_agent.is_initialized:
-      search_agent.setup()  # Initializes providers
+      search_agent.setup()
+  
   result = search_agent.forward("Fastest land animal?")
-  print(result)  # Expect: "The cheetah... [sources]"
-  exit()
+  print(result)
+
   ```
+
+  you can store this code in a file. here is how
+  ```bash
+   nano quick_test.py
+  ```
+
+  ```bash
+   python quick_test.py
+  ```
+expected result:
+<img width="794" height="273" alt="image" src="https://github.com/user-attachments/assets/ed85571c-4233-454a-b090-c4b4c8169c50" />
 
 - **Expected Output:** Search summary with sources. If errors, check keys/internet:
   ```bash
